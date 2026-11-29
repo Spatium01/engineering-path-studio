@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Engineering Path Studio Phone Adaptive</title>
+    <style>
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0c0a0a; }
+      #unity-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; background: #0c0a0a; }
+      #loading { position: fixed; left: 0; right: 0; top: 50%; text-align: center; color: #c9bdbd; font: 14px sans-serif; }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading">Yükleniyor… 0%</div>
+    <script src="Build/EngineeringPathStudio.loader.js"></script>
+    <script>
+      // Full-window canvas; Unity keeps the render size at CSS size x devicePixelRatio.
+      var loading = document.querySelector("#loading");
+      createUnityInstance(document.querySelector("#unity-canvas"), {
+        arguments: [],
+        dataUrl: "Build/EngineeringPathStudio.data.unityweb",
+        frameworkUrl: "Build/EngineeringPathStudio.framework.js.unityweb",
+        codeUrl: "Build/EngineeringPathStudio.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Engineering Learning",
+        productName: "Engineering Path Studio Phone Adaptive",
+        productVersion: "0.8.10",
+        // SaveStore writes a file under Application.persistentDataPath; persist it to IndexedDB on every write.
+        autoSyncPersistentDataPath: true,
+      }, function (progress) {
+        loading.textContent = "Yükleniyor… " + Math.round(progress * 100) + "%";
+      }).then(function () {
+        loading.remove();
+      }).catch(function (message) {
+        loading.textContent = message;
+      });
+    </script>
+  </body>
+</html>
